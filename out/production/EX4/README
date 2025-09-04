@@ -1,0 +1,34 @@
+roy.karif, yuvaljacobs
+318518198, 318716297
+
+Package Tree
+
+Flora: Manages the creation of trees within a specified range.
+This class creates trees at random locations inside the range using the Tree class.
+Direct Connection: Tree
+
+Tree: A tree contains exactly one trunk, a random number of leaves, and a random number of fruits.
+Each of these components is created in its own class.
+Direct Connections: Leaf, Fruit, Trunk, Flora
+
+Trunk: Represents the trunk of the tree.
+Direct Connection: Tree
+
+Leaf: Represents a leaf on a tree, with animations and transitions to look more realistic.
+Key Methods:
+transDim(int speed): Handles the dimension transitions of the leaf.
+transAngle(int speed, float endAngle): Handles the angle transitions of the leaf.
+setDelay(float delay, Runnable action): Schedules the transition tasks.
+Direct Connection: Tree
+
+Fruit: Represents a fruit on a tree that can be collected by the player (Avatar) for energy. When eaten,
+the fruit will disappear for one cycle.
+Direct Connection: Tree
+
+Composite Pattern
+In this code, we used the Observer pattern.
+The avatar is the subject and has a list of observers to update when it jumps.
+ The observers in the list are:
+-Leaf: Changes angle by 90 degrees.
+-Fruit: Changes color randomly.
+-Trunk: Changes color to a different shade of brown.
